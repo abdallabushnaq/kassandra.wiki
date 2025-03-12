@@ -9,3 +9,7 @@ Columns
 1. Summary
 1. Release, date the version is expected to be released
 1. Sprints, number of sprints this project is composed of, includes also closed sprints.
+
+
+
+![project-page drawio](https://github.com/user-attachments/assets/90d55a08-adf4-474d-9392-c5fc49824460)
