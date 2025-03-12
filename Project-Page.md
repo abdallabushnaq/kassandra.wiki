@@ -3,7 +3,7 @@ It lists all currently projects in development of all products and versions.
 
 Table of projects
 Columns
-1. Key
+1. Key, unique identifier composed of the letters PR- and the project id.
 1. Product
 1. Version
 1. Summary
