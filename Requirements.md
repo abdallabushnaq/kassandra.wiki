@@ -41,3 +41,4 @@
 2. Live updates to your inputs
 3. Live response to your Input.
 4. product page.
+5. GDPR
