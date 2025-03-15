@@ -15,3 +15,9 @@ For the first version, we will use old fashion JPA relational database tables.
 # Date and Time Representations
 1. we store date and time in **OffsetdateTime** if we want to understand when something happened.
 2. for legal purposes we use **LocalDate** to define the Date something happened, because it represents what the user experienced. E.g. when a user in Australia experiences Tuesday morning 8:00, at the same moment in time, a user in the USA will experience 17:00 Monday late afternoon.
+
+## Modules
+
+1. data layer and rest service
+2. logical layer and rest interface
+3. UI layer
