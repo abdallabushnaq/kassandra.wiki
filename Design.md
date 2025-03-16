@@ -10,6 +10,42 @@ Product
          Story
            Task
 ```
+```
+Sprint
+  List<Story>
+```
+```
+Story
+  List<Task>
+```
+
+```
+User
+  email
+  firstWorkingDay
+  lastWorkingDay
+  name
+  List<Availability>
+  List<Location>
+  List<OffDay>
+
+Availability
+  start
+  availability
+
+Location
+  start
+  country
+  state
+
+OffDay
+  firstDay
+  lastDay
+  type
+
+```
+
+
 
 1. **Product**, represents a product that you develop and release. It has a lifetime and a phaseout date
    1. key
@@ -51,6 +87,8 @@ Product
    5. status
    6. created
    7. updated
+
+
 
 For the first version, we will use old fashion JPA relational database tables.
 
