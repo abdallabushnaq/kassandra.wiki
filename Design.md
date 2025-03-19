@@ -7,8 +7,7 @@ Product
   Version
     Project
        Sprint
-         Story
-           Task
+         Task
 ```
 ```
 Sprint
