@@ -11,10 +11,10 @@ Product
 ```
 ```
 Sprint
-  List<Story>
+  List<Task>
 ```
 ```
-Story
+Task
   List<Task>
 ```
 
