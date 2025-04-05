@@ -11,9 +11,9 @@ We support in the first version following calendars:
 
 [[/gantt/gantt-01.svg|gantt-01]]
 
-[[/gantt/gantt-01.svg|gantt-01]]
+[[/gantt/gantt-01.svg|gantt-02]]
 
-[[/gantt/gantt-01.svg|gantt-01]]
+[[/gantt/gantt-01.svg|gantt-03]]
 
 
 
