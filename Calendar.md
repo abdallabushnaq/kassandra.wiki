@@ -1,6 +1,4 @@
-# Limitations
-
-## Calendar
+# Calendar
 Being a project management solution, the heart of project-hub are calendars.
 We support in the first version following calendars:
 1. Default calendar. This calendar is used when no other calendars are available.
@@ -8,12 +6,13 @@ We support in the first version following calendars:
 3. User calendar. Every user has a calendar. User calendar keep track of vacation days, sick days or business trip days on which the user is not available to work on his tasks. Every user calendar is based on the default calendar and the location calendar.
 
 ## Examples
+Remark: all user data is fictive and does not exist.
 
-[[/gantt/gantt-01.svg|gantt-01]]
+[[/calendar/Christopher Paul.de.nw.svg|Christopher Paul.de.nw]]
 
-[[/gantt/gantt-02.svg|gantt-02]]
+[[/calendar/Claudine Fick.de.nw.svg|Claudine Fick.de.nw]]
 
-[[/gantt/gantt-03.svg|gantt-03]]
+[[/calendar/Jennifer Holleman.de.nw.svg|Jennifer Holleman.de.nw]]
 
 
 
