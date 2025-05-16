@@ -4,11 +4,11 @@ Project-hub supports generating and updating Gantt charts.
 
 ## Examples
 
-[[/gantt/gantt-01.svg|gantt-01]]
+[[/gantt/gantt_01-1-gant-chart.svg|gantt_01]]
 
-[[/gantt/gantt-02.svg|gantt-02]]
+[[/gantt/gantt_02-2-gant-chart.svg|gantt_02]]
 
-[[/gantt/gantt-03.svg|gantt-03]]
+[[/gantt/gantt_03-3-gant-chart.svg|gantt_03]]
 
 
 
