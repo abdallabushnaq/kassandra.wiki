@@ -5,7 +5,7 @@ There is a one-to-many relation between every table and the next in the hierarch
 ```
 Product
   Version
-    Project
+    Feature
        Sprint
          Task
 ```
