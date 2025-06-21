@@ -1,4 +1,4 @@
-List of all users
+The user-list allows to take a look at all users, add/edit/delete a user.
 
 [[/screenshots/user-list-view.png|user-list-view]]
 
