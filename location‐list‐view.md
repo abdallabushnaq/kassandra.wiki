@@ -1,11 +1,40 @@
-The location-list allows a user to manage his locations.
-The location of a user determines his bank holidays and thus his availability over the duration of a project.
+The location list allows a user to manage their locations.
+The location of a user determines their public holidays and thus their availability over the duration of a project.
 
-[[/screenshots/location-list-view.png|location-list-view]]
+### Light
+![location-list-view light](light-screenshots/location-list-view.png)
 
-[[/screenshots/location-create-dialog.png|location-create-dialog]]
+### Dark
+![location-list-view dark](dark-screenshots/location-list-view.png)
 
-[[/screenshots/location-edit-dialog.png|location-edit-dialog]]
+## Dialogs
 
-[[/screenshots/location-delete-dialog.png|location-delete-dialog]]
+### Create Location
 
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/location-create-dialog.png" alt="location-create-dialog light"/></td>
+<td><img src="dark-screenshots/location-create-dialog.png" alt="location-create-dialog dark"/></td>
+</tr>
+</table>
+
+### Edit Location
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/location-edit-dialog.png" alt="location-edit-dialog light"/></td>
+<td><img src="dark-screenshots/location-edit-dialog.png" alt="location-edit-dialog dark"/></td>
+</tr>
+</table>
+
+### Delete Location
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/location-delete-dialog.png" alt="location-delete-dialog light"/></td>
+<td><img src="dark-screenshots/location-delete-dialog.png" alt="location-delete-dialog dark"/></td>
+</tr>
+</table>

@@ -1,9 +1,40 @@
-The user-list allows to take a look at all users, add/edit/delete a user.
+tThe user list shows all users. From here you can create, edit, and delete users.
+Selecting a user navigates to that user's details.
 
-[[/screenshots/user-list-view.png|user-list-view]]
+### Light
+![user-list-view light](light-screenshots/user-list-view.png)
 
-[[/screenshots/user-create-dialog.png|user-create-dialog]]
+### Dark
+![user-list-view dark](dark-screenshots/user-list-view.png)
 
-[[/screenshots/user-edit-dialog.png|user-edit-dialog]]
+## Dialogs
 
-[[/screenshots/user-delete-dialog.png|user-delete-dialog]]
+### Create User
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/user-create-dialog.png" alt="user-create-dialog light"/></td>
+<td><img src="dark-screenshots/user-create-dialog.png" alt="user-create-dialog dark"/></td>
+</tr>
+</table>
+
+### Edit User
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/user-edit-dialog.png" alt="user-edit-dialog light"/></td>
+<td><img src="dark-screenshots/user-edit-dialog.png" alt="user-edit-dialog dark"/></td>
+</tr>
+</table>
+
+### Delete User
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/user-delete-dialog.png" alt="user-delete-dialog light"/></td>
+<td><img src="dark-screenshots/user-delete-dialog.png" alt="user-delete-dialog dark"/></td>
+</tr>
+</table>

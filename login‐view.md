@@ -1,3 +1,7 @@
-Authentication
+Authentication via OIDC (Keycloak).
 
-[[/screenshots/login-view.png|login-view]]
+### Light
+![login-view light](light-screenshots/login-view.png)
+
+### Dark
+![login-view dark](dark-screenshots/login-view.png)
