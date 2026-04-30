@@ -1,5 +1,5 @@
-# Entity-Relationship Diagram
+# entity-relationship-diagram
 
 Kassandra generates the latest entity relationship diagram automatically during the build process.
 
-[[/entity-relations-diagram.svg|Entity Relation Diagram]]
+[[/entity-relationship-diagram.svg|Entity Relationship Diagram]]
