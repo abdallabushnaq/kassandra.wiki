@@ -1,3 +1,3 @@
 # Entity-Relationship Diagram
 
-[[/er.png|er diagram]]
+[[/er-diagram.svg|Entity Relation Diagram]]
