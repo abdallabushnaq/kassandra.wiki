@@ -100,3 +100,11 @@ For the first version, we will use old fashion JPA relational database tables.
 1. data layer and rest service
 2. logical layer and rest interface
 3. UI layer
+
+## Detailed Designs
+
+- [AI Filter Design](ai-filter-design)
+- [MCP Design](mcp-design)
+- [Narration Design](narration-design)
+- [Stable Diffusion Design](stable-diffusion-design)
+- [Undo and Redo Design](undo-redo-design)
