@@ -8,6 +8,7 @@ tracking, user management, OIDC authentication, and an AI assistant.
 ### Authentication
 
 - [Login](login‐view)
+- [Account Recovery](login‐view#account-recovery)
 
 ### Application
 
@@ -37,6 +38,9 @@ tracking, user management, OIDC authentication, and an AI assistant.
 
 ### Administration
 
+- [Audit](audit)
+- [Identity Providers](identity-providers)
+- [Server Settings](server-settings)
 - [Work Weeks](work-week-list-view)
 
 ## Design & Reference

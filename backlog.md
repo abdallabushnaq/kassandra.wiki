@@ -8,6 +8,26 @@ In edit mode, clicking a task's dependency cell opens the dependency dialog to d
 ### Dark
 ![backlog dark](dark-screenshots/backlog.png)
 
+## Edit Mode
+
+Switch to edit mode to adjust the sprint plan and manage task dependencies alongside the Gantt chart.
+
+### Light
+![Backlog edit mode in light mode](light-screenshots/backlog-edit-mode.png)
+
+### Dark
+![Backlog edit mode in dark mode](dark-screenshots/backlog-edit-mode.png)
+
+## Detached Chart
+
+Open the Gantt chart in a separate window for a larger planning workspace, then return it to the page.
+
+### Light
+![Detached Backlog Gantt chart in light mode](light-screenshots/backlog-detached-chart.png)
+
+### Dark
+![Detached Backlog Gantt chart in dark mode](dark-screenshots/backlog-detached-chart.png)
+
 ## Dialogs
 
 ### Dependency

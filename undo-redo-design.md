@@ -13,6 +13,7 @@ Undo/redo restores planning data after a user-visible change. It covers the plan
 ```mermaid
 flowchart TD
     product[Product] --> version[Version]
+    product --> permission[Product ACL entry]
     version --> feature[Feature]
     feature --> sprint[Sprint]
     sprint --> task[Task]
@@ -54,6 +55,15 @@ The Envers revision type identifies creation, update, and deletion. Undo loads t
 the entry revision; redo loads the exact entry revision. This removes duplicate JSON history while retaining
 deterministic replay.
 
+ACL entries are explicitly audited and physically deleted from the live permission table. Undoing a grant removes its
+row; redoing a grant recreates it with the original application-assigned UUID. Undoing a revocation recreates its row
+from the complete deletion revision; redoing a revocation removes it again. This preserves the existing product/user
+and product/group uniqueness constraints without tombstone-reuse rules.
+
+`org.hibernate.envers.store_data_at_delete=true` retains deletion values for all audited entities. It increases deletion
+audit storage but allows restoration of existing ACL entries even when they have no earlier complete ACL audit state.
+Planning-tree entities continue using soft deletion; physically deleting an ACL does not erase its audit history.
+
 `restoreOrder` is important for trees: children are restored before their parents are removed, and parents are restored
 before their children are needed again. A task-tree delete also captures updates to inbound predecessor relations.
 
@@ -66,6 +76,17 @@ before their children are needed again. A task-tree delete also captures updates
    revision number. A UI operation spanning REST transactions therefore has multiple entry revisions.
 3. Undo restores the last non-deleted Envers state before each entry revision; redo restores the exact revision state.
 4. Replaying historic state first revives a soft-deleted row when necessary, then merges the restored entity state.
+   ACL replay instead recreates or removes the live permission row. Pending permission removals are flushed before
+   inserting another row into the same unique permission slot.
+
+Product creation and its creator permission are captured as one transaction, revision, and operation. Product
+deletion, whether requested by ID or name, includes every active ACL entry in the tree operation. Undo restores
+the product before its permissions; redo removes permissions before the product.
+
+Explicit user/group grants and revocations go through the same journal. An absent-permission revocation is an
+idempotent no-op and does not discard redo history. The startup Default-product/All-group permission is audited
+without becoming a user-visible undoable operation. Permission caches are invalidated after committed journal
+mutations and replay.
 
 New mutations after an undo discard the redo branch for that product. This keeps the history linear, matching the
 familiar desktop-application undo model.
@@ -101,17 +122,27 @@ The preview endpoint is the authority for the range that a selected history item
 older item replays every consecutive operation required to reach that history position. Clients must never calculate
 that range themselves.
 
-All endpoints enforce product access through `AclSecurityService`; aggregate history validates access to every requested
-product. Stored Envers states are never exposed by the API. `UndoRedoHistory` projects only display metadata and derived
-field changes.
+All history and replay endpoints enforce `AclSecurityService.hasProductHistoryAccess(...)`; aggregate history validates
+every requested product. Live products use their current ACL exclusively. For an absent product, non-admin access
+requires permissions captured at the journal lifecycle boundary explaining its absence: the ACL deleted with an
+applied product deletion, or the creator ACL created with an undone product creation. Lookups use the source revision
+and current journal cursor, never any permission the user happened to hold in older history.
+
+Historical group permissions use current group membership. Incomplete or missing lifecycle evidence denies non-admin
+access; administrators retain their override. Ordinary product access and ACL management never use this historical
+authorization. Once a product is restored, its current ACL governs again.
+
+A replay authorized at request entry returns its history response even if that replay removes the caller's own live
+permission. This does not authorize subsequent requests. Stored Envers states are never exposed by the API.
+`UndoRedoHistory` projects only display metadata and derived field changes, including named user/group permissions.
 
 The aggregate history endpoint accepts a limit. The database query is paged before results are returned; clients must
 not fetch and truncate history themselves. Replay preview is intentionally unbounded because confirmation must disclose
 every operation that will be replayed.
 
 The product-list view obtains its aggregate history scope from the authorized `/history/product-ids` endpoint instead
-of the live product list. ACL entries remain after a product is soft-deleted, so its undone creation operation remains
-visible and can be redone.
+of the live product list. Lifecycle-scoped historical authorization keeps deleted products and undone creations
+recoverable without retaining active permissions for absent products.
 
 ### UI flow
 
@@ -142,8 +173,12 @@ while retaining hash-based avatar URLs.
   selected operation's original product.
 - Undo restores historical state, not intent. Concurrent edits to the same planning data can be overwritten by a later replay.
   Conflict detection is not implemented.
-- Soft deletes are required for reversible tree deletion. Physical deletion for GDPR retention policies is a future,
-  separate process and will make expired history non-replayable.
+- Planning-tree replay still requires soft-deleted rows. ACL entries are the physical-deletion exception and are
+  reconstructed from Envers. Retention/GDPR processing must handle audit data separately and can make expired history
+  non-replayable.
+- Operations recorded before ACL journal support do not acquire fabricated ACL entries. Absent products without
+  trustworthy lifecycle ACL evidence are admin-recoverable only. New revocations and deletions of existing live ACLs
+  retain complete deletion state and are reversible.
 - `updateBatch(...)` currently journals every supplied entity, including unchanged entries. A completely unchanged batch
   can therefore appear in history; the UI labels it “No updates in any fields.” Avoiding all-no-op operations at write
   time is a future improvement.
@@ -157,6 +192,7 @@ while retaining hash-based avatar URLs.
 | Envers revision capture, tree deletion, history ordering, replay | `PlanningChangeService`, `EnversPlanningStateService` |
 | Persistent operation and entry schema                     | `UndoableOperationDAO`, `UndoableOperationEntryDAO` |
 | Authorized REST projection and replay endpoints           | `UndoRedoController`                                |
+| Live versus lifecycle-scoped permission checks            | `AclSecurityService`, `PlanningChangeService`        |
 | REST client used by the UI                                | `UndoRedoApi`                                       |
 | Global history scope, toggle, and avatar caches           | `MainLayout`                                        |
 | History list and selected-operation handling              | `UndoHistoryPanel`                                  |
