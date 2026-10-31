@@ -14,7 +14,7 @@ When Stable Diffusion is available, an AI-powered avatar generator can be access
 <table>
 <tr><th>Light</th><th>Dark</th></tr>
 <tr>
-<td><img src="light-screenshots/image-prompt-dialog.png" alt="image-prompt-dialog light"/></td>
-<td><img src="dark-screenshots/image-prompt-dialog.png" alt="image-prompt-dialog dark"/></td>
+<td><img src="light-screenshots/user-image-prompt-dialog.png" alt="User avatar image prompt dialog in light mode"/></td>
+<td><img src="dark-screenshots/user-image-prompt-dialog.png" alt="User avatar image prompt dialog in dark mode"/></td>
 </tr>
 </table>

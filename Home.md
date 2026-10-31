@@ -29,6 +29,7 @@ tracking, user management, OIDC authentication, and an AI assistant.
 
 ### User Management
 
+- [User Groups](user-group-list-view)
 - [Users](user‐list‐view)
 - [User Profile](user-profile-view)
 - [Availability](availability‐list‐view)

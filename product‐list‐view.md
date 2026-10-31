@@ -29,6 +29,18 @@ Selecting a product navigates to its versions.
 </tr>
 </table>
 
+### Generate Product Image
+
+The image prompt dialog can generate a product banner with separate light and dark headers.
+
+<table>
+<tr><th>Light</th><th>Dark</th></tr>
+<tr>
+<td><img src="light-screenshots/product-image-prompt-dialog.png" alt="Product image prompt dialog in light mode"/></td>
+<td><img src="dark-screenshots/product-image-prompt-dialog.png" alt="Product image prompt dialog in dark mode"/></td>
+</tr>
+</table>
+
 ### Delete Product
 
 <table>
